@@ -1,0 +1,132 @@
+ * {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+}
+
+/* APP CONTAINER */
+.app {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* ROLE SWITCH */
+.role-switch {
+  background: #1f2a40;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.role-switch select {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+/* CARD */
+.card {
+  background: #1f2a40;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* FORM */
+.form input,
+.form textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #2c3e50;
+  color: white;
+}
+
+.form textarea {
+  resize: none;
+  height: 90px;
+}
+
+/* BUTTONS */
+button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.btn-submit {
+  background: #2ecc71;
+  color: #000;
+}
+
+.btn-manager {
+  background: #3498db;
+  color: white;
+}
+
+.btn-approve {
+  background: #27ae60;
+  color: white;
+}
+
+.btn-reject {
+  background: #e74c3c;
+  color: white;
+}
+
+/* STATUS BADGES */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.CREATED {
+  background: #95a5a6;
+  color: black;
+}
+
+.UNDER_REVIEW {
+  background: #f39c12;
+  color: black;
+}
+
+.APPROVED {
+  background: #2ecc71;
+  color: black;
+}
+
+.REJECTED {
+  background: #e74c3c;
+  color: white;
+}
