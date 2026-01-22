@@ -18,19 +18,19 @@ public class ApprovalController {
         this.service = service;
     }
 
-    // CREATE
+ 
     @PostMapping
     public ApprovalRequest create(@RequestBody ApprovalRequest request) {
         return service.createRequest(request);
     }
 
-    // GET ALL
+ 
     @GetMapping
     public List<ApprovalRequest> getAll() {
         return service.getAllRequests();
     }
 
-    // MANAGER REVIEW
+ 
     @PutMapping("/{id}/review")
     public ApprovalRequest managerReview(
             @PathVariable Long id,
@@ -40,7 +40,7 @@ public class ApprovalController {
         return service.managerReview(id, approver, role);
     }
 
-    // ✅ ADMIN APPROVE
+     
     @PutMapping("/{id}/approve")
     public ApprovalRequest adminApprove(
             @PathVariable Long id,
@@ -50,7 +50,7 @@ public class ApprovalController {
         return service.adminApprove(id, approver, role);
     }
 
-    // ✅ ADMIN REJECT
+   
     @PutMapping("/{id}/reject")
     public ApprovalRequest adminReject(
             @PathVariable Long id,

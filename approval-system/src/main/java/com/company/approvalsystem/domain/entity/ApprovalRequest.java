@@ -21,8 +21,7 @@ public class ApprovalRequest {
 
     @Enumerated(EnumType.STRING)
     private ApprovalStatus status;
-
-    // ===== GETTERS & SETTERS =====
+ 
 
     public Long getId() {
         return id;
