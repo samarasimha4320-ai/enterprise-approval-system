@@ -17,19 +17,17 @@ public class ApprovalService {
         this.repository = repository;
     }
 
-    // USER CREATE
+ 
     public ApprovalRequest createRequest(ApprovalRequest request) {
         request.setStatus(ApprovalStatus.CREATED);
         request.setApprovedBy(null);
         return repository.save(request);
     }
 
-    // GET ALL
+ 
     public List<ApprovalRequest> getAllRequests() {
         return repository.findAll();
     }
-
-    // MANAGER REVIEW
     public ApprovalRequest managerReview(Long id, String approver, Role role) {
         ApprovalRequest req = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
@@ -47,7 +45,7 @@ public class ApprovalService {
         return repository.save(req);
     }
 
-    // ADMIN APPROVE
+ 
     public ApprovalRequest adminApprove(Long id, String approver, Role role) {
         ApprovalRequest req = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
@@ -65,7 +63,7 @@ public class ApprovalService {
         return repository.save(req);
     }
 
-    // ADMIN REJECT
+    
     public ApprovalRequest adminReject(Long id, String approver, Role role) {
         ApprovalRequest req = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
