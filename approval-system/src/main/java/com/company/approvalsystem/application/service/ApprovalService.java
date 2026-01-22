@@ -1,11 +1,9 @@
  package com.company.approvalsystem.application.service;
 
-import com.company.approvalsystem.application.workflow.ApprovalStateMachine;
 import com.company.approvalsystem.domain.entity.ApprovalRequest;
 import com.company.approvalsystem.domain.enums.ApprovalStatus;
 import com.company.approvalsystem.domain.enums.Role;
 import com.company.approvalsystem.domain.repository.ApprovalRequestRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,60 +11,75 @@ import java.util.List;
 @Service
 public class ApprovalService {
 
-    @Autowired
-    private ApprovalRequestRepository repository;
+    private final ApprovalRequestRepository repository;
 
-    // STEP 1: CREATE
+    public ApprovalService(ApprovalRequestRepository repository) {
+        this.repository = repository;
+    }
+
+    // USER CREATE
     public ApprovalRequest createRequest(ApprovalRequest request) {
         request.setStatus(ApprovalStatus.CREATED);
         request.setApprovedBy(null);
         return repository.save(request);
     }
 
-    // STEP 2: GET ALL
+    // GET ALL
     public List<ApprovalRequest> getAllRequests() {
         return repository.findAll();
     }
 
-    // STEP 3: REVIEW (MANAGER)
-    public ApprovalRequest review(Long id, String approver, Role role) {
-        ApprovalRequest request = repository.findById(id)
+    // MANAGER REVIEW
+    public ApprovalRequest managerReview(Long id, String approver, Role role) {
+        ApprovalRequest req = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
 
-        ApprovalStateMachine.validateTransition(
-                request.getStatus(),
-                ApprovalStatus.UNDER_REVIEW,
-                role
-        );
+        if (role != Role.ROLE_MANAGER) {
+            throw new RuntimeException("Only manager allowed");
+        }
 
-        request.setStatus(ApprovalStatus.UNDER_REVIEW);
-        request.setApprovedBy(approver);
-        return repository.save(request);
+        if (req.getStatus() != ApprovalStatus.CREATED) {
+            throw new RuntimeException("Request not in CREATED state");
+        }
+
+        req.setStatus(ApprovalStatus.UNDER_REVIEW);
+        req.setApprovedBy(approver);
+        return repository.save(req);
     }
 
-    // STEP 4: APPROVE (ADMIN)
-    public ApprovalRequest approve(Long id, String approver, Role role) {
-        ApprovalRequest request = repository.findById(id)
+    // ADMIN APPROVE
+    public ApprovalRequest adminApprove(Long id, String approver, Role role) {
+        ApprovalRequest req = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
 
-        ApprovalStateMachine.validateTransition(
-                request.getStatus(),
-                ApprovalStatus.APPROVED,
-                role
-        );
+        if (role != Role.ROLE_ADMIN) {
+            throw new RuntimeException("Only admin allowed");
+        }
 
-        request.setStatus(ApprovalStatus.APPROVED);
-        request.setApprovedBy(approver);
-        return repository.save(request);
+        if (req.getStatus() != ApprovalStatus.UNDER_REVIEW) {
+            throw new RuntimeException("Invalid state");
+        }
+
+        req.setStatus(ApprovalStatus.APPROVED);
+        req.setApprovedBy(approver);
+        return repository.save(req);
     }
 
-    // STEP 5: REJECT
-    public ApprovalRequest reject(Long id, String approver, Role role) {
-        ApprovalRequest request = repository.findById(id)
+    // ADMIN REJECT
+    public ApprovalRequest adminReject(Long id, String approver, Role role) {
+        ApprovalRequest req = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Request not found"));
 
-        request.setStatus(ApprovalStatus.REJECTED);
-        request.setApprovedBy(approver);
-        return repository.save(request);
+        if (role != Role.ROLE_ADMIN) {
+            throw new RuntimeException("Only admin allowed");
+        }
+
+        if (req.getStatus() != ApprovalStatus.UNDER_REVIEW) {
+            throw new RuntimeException("Invalid state");
+        }
+
+        req.setStatus(ApprovalStatus.REJECTED);
+        req.setApprovedBy(approver);
+        return repository.save(req);
     }
 }
